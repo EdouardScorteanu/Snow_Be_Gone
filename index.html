@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- TODO: Replace with your preferred business name if you have one -->
+  <title>NorthSide Snow Shoveling | Reliable Driveway & Patio Clearing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent-green-bg: #dcfce7;
+      --accent-green-text: #166534;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, #e0f2fe 0%, var(--bg) 65%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 740px;
+      margin: 0 auto 20px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.125rem;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      margin-top: 48px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-stats strong {
+      color: var(--text);
+    }
+
+    /* Sections */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* Services Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--primary);
+    }
+
+    .discount-pill {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--accent-green-bg);
+      color: var(--accent-green-text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #bbf7d0;
+    }
+
+    .price-tag {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 14px 0 6px;
+    }
+
+    .price-tag span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .pricing-list {
+      list-style: none;
+      margin: 22px 0 28px;
+      flex-grow: 1;
+    }
+
+    .pricing-list li {
+      padding: 8px 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pricing-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Interactive Estimator */
+    .estimator-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 34px;
+      max-width: 780px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .toggle-wrap input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .estimate-result {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .estimate-result .label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .estimate-price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 8px 0;
+    }
+
+    .savings-note {
+      display: inline-block;
+      background: var(--accent-green-bg);
+      color: var(--accent-green-text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .estimate-disclaimer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Contact Form */
+    .contact-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .direct-contact-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .direct-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: var(--accent-green-bg);
+      color: var(--accent-green-text);
+      border-radius: 10px;
+      margin-top: 18px;
+      font-weight: 500;
+    }
+
+    .send-options {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: var(--primary);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links a:not(.btn) {
+        display: none;
+      }
+      .estimator-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 56px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav">
+      <!-- TODO: Replace with your preferred business name if needed -->
+      <a href="#" class="logo">❄️ <span>NorthSide</span> Shoveling</a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#estimator">Estimate</a>
+        <a href="#contact" class="btn btn-primary" style="color: #fff;">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Serving Your Local Neighborhood</div>
+      <h1>Fast, Honest Snow Shoveling—Without the Backache.</h1>
+      <p>
+        From quick $20 walkway clears to full-season coverage within 1–2 days of every snowfall. 
+        Fair prices adjusted to the actual work needed.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Request a Shoveling</a>
+        <a href="tel:+14388133482" class="btn btn-outline">📞 Call (438) 813-3482</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>$20+</strong> Starting Per Job</div>
+        <div><strong>1–2 Days</strong> Seasonal Turnaround</div>
+        <div><strong>15% Off</strong> Every Seasonal Visit</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>What We Clear</h2>
+        <p>Hand-shoveled with care so your surfaces, borders, and steps stay clean and undamaged.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🚗</div>
+          <h3>Driveways</h3>
+          <p>Single, double, or extended driveways cleared out cleanly so you can get in and out without getting stuck.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🏡</div>
+          <h3>Patios & Decks</h3>
+          <p>Keep your back patio, side entrances, and outdoor spaces accessible and safe from heavy snow buildup.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🥾</div>
+          <h3>Walkways & Steps</h3>
+          <p>Front paths, stairs, and mailbox access shoveled down to the pavement to keep deliveries and guests safe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" style="background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Simple, Fair Pricing</h2>
+        <p>You only pay for the size of your property and how much snow actually fell.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Per Job -->
+        <div class="pricing-card">
+          <h3>Pay Per Job</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">Best if you only need help after heavy storms or occasional busy days.</p>
+          <div class="price-tag">$20+ <span>/ per job</span></div>
+          <ul class="pricing-list">
+            <li>Starts at $20 for small walkways or light snow</li>
+            <li>Price scales fairly with driveway/patio size</li>
+            <li>Adjusted for heavy or substantial snowfalls</li>
+            <li>No commitment—just message when you need a clear</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline" onclick="selectPlan('one-time')">Book a One-Time Job</a>
+        </div>
+
+        <!-- Seasonal -->
+        <div class="pricing-card featured">
+          <div class="discount-pill">15% Discount Applied</div>
+          <h3>Whole-Season Coverage</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;">Automatic clearing all winter long without paying a rigid flat fee for dry weeks.</p>
+          <div class="price-tag">15% Off <span>/ every shoveling</span></div>
+          <ul class="pricing-list">
+            <li>Cleared within <strong>1–2 days</strong> after every snowfall</li>
+            <li>Covers driveways, patios, and walkways</li>
+            <li>Flexible price per visit based on actual work done</li>
+            <li><strong>15% discount automatically applied</strong> on every visit</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" onclick="selectPlan('seasonal')">Get Seasonal Priority</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Price Estimator -->
+  <section id="estimator">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quick Price Estimator</h2>
+        <p>Get a rough idea of what a shoveling costs based on your property and the snow.</p>
+      </div>
+
+      <div class="estimator-box">
+        <div class="estimator-grid">
+          <div>
+            <div class="form-group">
+              <label for="size">Property Size</label>
+              <select id="size" class="form-control">
+                <option value="20">Small (Walkway or 1-car driveway)</option>
+                <option value="35">Medium (2-car driveway)</option>
+                <option value="55">Large (Wide / long driveway)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="patio">Add Patio / Extra Steps?</label>
+              <select id="patio" class="form-control">
+                <option value="0">No extra patio</option>
+                <option value="15">Yes, include patio & side steps</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="snow">Snowfall Amount</label>
+              <select id="snow" class="form-control">
+                <option value="1">Light (under 10 cm / 4 in)</option>
+                <option value="1.35">Moderate (10–20 cm / 4–8 in)</option>
+                <option value="1.8">Heavy / Substantial (20+ cm / packed snow)</option>
+              </select>
+            </div>
+
+            <label class="toggle-wrap">
+              <input type="checkbox" id="seasonalToggle" checked />
+              <div>
+                <div style="font-weight: 600; font-size: 0.92rem;">Apply Whole-Season 15% Discount</div>
+                <div style="font-size: 0.8rem; color: var(--muted);">Cleared within 1–2 days of snowfall</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="estimate-result">
+            <div class="label">Estimated Cost</div>
+            <div class="estimate-price" id="priceOutput">$17 – $22</div>
+            <div class="savings-note" id="savingsBadge">Includes 15% Seasonal Discount!</div>
+            <p class="estimate-disclaimer">
+              Final price is always confirmed fairly based on the exact snow weight, drifts, and work needed.
+            </p>
+            <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 18px;" onclick="applyEstimatorToForm()">Request This Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Booking Form -->
+  <section id="contact" style="background: #fff; border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <h2>Request a Shoveling</h2>
+        <p>Call, text, email, or fill out the quick form below to schedule a clear.</p>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="direct-contact-bar">
+          <a href="tel:+14388133482" class="direct-link">📞 +1 (438) 813-3482</a>
+          <a href="sms:+14388133482" class="direct-link">💬 Text Me</a>
+          <a href="mailto:edouardscorteanu@gmail.com" class="direct-link">✉️ edouardscorteanu@gmail.com</a>
+        </div>
+
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Alex Martin" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Your Phone or Email</label>
+              <input type="text" id="phone" class="form-control" placeholder="(438) 555-0123" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Street Address / Neighborhood</label>
+            <input type="text" id="address" class="form-control" placeholder="123 Maple Street" required />
+          </div>
+
+          <div class="form-group">
+            <label for="planType">Service Type</label>
+            <select id="planType" class="form-control">
+              <option value="seasonal">Whole-Season Plan (15% off every shoveling, 1–2 day turnaround)</option>
+              <option value="one-time">One-Time Shoveling (Pay per job, starting at $20)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Details (Driveway size, patio, gate code, etc.)</label>
+            <textarea id="notes" rows="3" class="form-control" placeholder="Double driveway + back patio..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Prepare Request</button>
+
+          <div id="successMsg" class="success-message">
+            <div>✅ Your request is ready! Tap below to send it straight to me:</div>
+            <div class="send-options">
+              <a id="smsSendBtn" href="#" class="btn btn-primary">💬 Send via Text Message</a>
+              <a id="emailSendBtn" href="#" class="btn btn-outline">✉️ Send via Email</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> NorthSide Snow Shoveling · 
+        <a href="tel:+14388133482">+1 (438) 813-3482</a> · 
+        <a href="mailto:edouardscorteanu@gmail.com">edouardscorteanu@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Estimator Logic
+    const sizeEl = document.getElementById('size');
+    const patioEl = document.getElementById('patio');
+    const snowEl = document.getElementById('snow');
+    const seasonalEl = document.getElementById('seasonalToggle');
+    const priceOutput = document.getElementById('priceOutput');
+    const savingsBadge = document.getElementById('savingsBadge');
+
+    function updateEstimate() {
+      const base = Number(sizeEl.value) + Number(patioEl.value);
+      const multiplier = Number(snowEl.value);
+      const isSeasonal = seasonalEl.checked;
+
+      let low = base * multiplier;
+      let high = low + (multiplier > 1.2 ? 15 : 5);
+
+      if (isSeasonal) {
+        low = low * 0.85;
+        high = high * 0.85;
+        savingsBadge.style.display = 'inline-block';
+      } else {
+        savingsBadge.style.display = 'none';
+      }
+
+      const roundedLow = Math.max(17, Math.round(low));
+      const roundedHigh = Math.round(high);
+
+      priceOutput.textContent = `$${roundedLow} – $${roundedHigh}`;
+    }
+
+    [sizeEl, patioEl, snowEl, seasonalEl].forEach(el => {
+      el.addEventListener('change', updateEstimate);
+    });
+    updateEstimate();
+
+    // Quick select plan from Pricing buttons
+    function selectPlan(type) {
+      document.getElementById('planType').value = type;
+    }
+
+    // Carry estimator choices into the contact form
+    function applyEstimatorToForm() {
+      const sizeText = sizeEl.options[sizeEl.selectedIndex].text;
+      const patioText = patioEl.options[patioEl.selectedIndex].text;
+      const snowText = snowEl.options[snowEl.selectedIndex].text;
+      const estPrice = priceOutput.textContent;
+
+      document.getElementById('planType').value = seasonalEl.checked ? 'seasonal' : 'one-time';
+      document.getElementById('notes').value =
+        `Property: ${sizeText} | Patio: ${patioText} | Snowfall: ${snowText} | Estimated range: ${estPrice}`;
+    }
+
+    // Build instant SMS & Email links on form submit
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const planSelect = document.getElementById('planType');
+      const planText = planSelect.options[planSelect.selectedIndex].text;
+      const notes = document.getElementById('notes').value.trim();
+
+      const message =
+        `Hi! I'd like to request snow shoveling.\n\n` +
+        `Name: ${name}\n` +
+        `Contact: ${contact}\n` +
+        `Address: ${address}\n` +
+        `Plan: ${planText}\n` +
+        (notes ? `Details: ${notes}` : '');
+
+      const encodedMsg = encodeURIComponent(message);
+      const encodedSubject = encodeURIComponent(`Snow Shoveling Request - ${address}`);
+
+      document.getElementById('smsSendBtn').href = `sms:+14388133482?&body=${encodedMsg}`;
+      document.getElementById('emailSendBtn').href = `mailto:edouardscorteanu@gmail.com?subject=${encodedSubject}&body=${encodedMsg}`;
+      document.getElementById('successMsg').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
