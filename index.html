@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- TODO: Replace with your preferred business name if you have one -->
-  <title>Snow Be Gone | Reliable Driveway & Patio Clearing</title>
+  <title data-i18n="pageTitle">Snow Be Gone | Reliable Driveway & Patio Clearing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +23,7 @@
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -64,6 +63,7 @@
       justify-content: space-between;
       align-items: center;
       height: 70px;
+      gap: 12px;
     }
 
     .logo {
@@ -74,6 +74,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .logo span {
@@ -83,7 +84,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
 
     .nav-links a {
@@ -92,9 +93,28 @@
       font-weight: 500;
       font-size: 0.95rem;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .lang-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--primary);
       color: var(--primary);
     }
 
@@ -527,13 +547,13 @@
   <!-- Navigation -->
   <header>
     <div class="container nav">
-      <!-- TODO: Replace with your preferred business name if needed -->
-      <a href="#" class="logo">❄️ <a href="#" class="logo">❄️ <span>Snow</span> Be Gone</a>
+      <a href="#" class="logo">❄️ <span>Snow</span> Be Gone</a>
       <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#estimator">Estimate</a>
-        <a href="#contact" class="btn btn-primary" style="color: #fff;">Book Now</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#pricing" data-i18n="navPricing">Pricing</a>
+        <a href="#estimator" data-i18n="navEstimate">Estimate</a>
+        <button type="button" id="langToggle" class="lang-btn" onclick="toggleLanguage()">FR</button>
+        <a href="#contact" class="btn btn-primary" style="color: #fff;" data-i18n="navBook">Book Now</a>
       </div>
     </div>
   </header>
@@ -541,20 +561,20 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <div class="badge">Serving Your Local Neighborhood</div>
-      <h1>Fast, Honest Snow Shoveling—Without the Backache.</h1>
-      <p>
+      <div class="badge" data-i18n="heroBadge">Serving Your Local Neighborhood</div>
+      <h1 data-i18n="heroTitle">Fast, Honest Snow Shoveling—Without the Backache.</h1>
+      <p data-i18n="heroSubtitle">
         From quick $20 walkway clears to full-season coverage within 1–2 days of every snowfall. 
         Fair prices adjusted to the actual work needed.
       </p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary">Request a Shoveling</a>
-        <a href="tel:+14388133482" class="btn btn-outline">📞 Call (438) 813-3482</a>
+        <a href="#contact" class="btn btn-primary" data-i18n="heroCtaPrimary">Request a Shoveling</a>
+        <a href="tel:+14388133482" class="btn btn-outline" data-i18n="heroCtaCall">📞 Call (438) 813-3482</a>
       </div>
       <div class="hero-stats">
-        <div><strong>$20+</strong> Starting Per Job</div>
-        <div><strong>1–2 Days</strong> Seasonal Turnaround</div>
-        <div><strong>15% Off</strong> Every Seasonal Visit</div>
+        <div data-i18n="stat1"><strong>$20+</strong> Starting Per Job</div>
+        <div data-i18n="stat2"><strong>1–2 Days</strong> Seasonal Turnaround</div>
+        <div data-i18n="stat3"><strong>15% Off</strong> Every Seasonal Visit</div>
       </div>
     </div>
   </section>
@@ -563,24 +583,24 @@
   <section id="services">
     <div class="container">
       <div class="section-header">
-        <h2>What We Clear</h2>
-        <p>Hand-shoveled with care so your surfaces, borders, and steps stay clean and undamaged.</p>
+        <h2 data-i18n="servicesTitle">What We Clear</h2>
+        <p data-i18n="servicesSubtitle">Hand-shoveled with care so your surfaces, borders, and steps stay clean and undamaged.</p>
       </div>
       <div class="grid-3">
         <div class="card">
           <div class="icon-box">🚗</div>
-          <h3>Driveways</h3>
-          <p>Single, double, or extended driveways cleared out cleanly so you can get in and out without getting stuck.</p>
+          <h3 data-i18n="srv1Title">Driveways</h3>
+          <p data-i18n="srv1Desc">Single, double, or extended driveways cleared out cleanly so you can get in and out without getting stuck.</p>
         </div>
         <div class="card">
           <div class="icon-box">🏡</div>
-          <h3>Patios & Decks</h3>
-          <p>Keep your back patio, side entrances, and outdoor spaces accessible and safe from heavy snow buildup.</p>
+          <h3 data-i18n="srv2Title">Patios & Decks</h3>
+          <p data-i18n="srv2Desc">Keep your back patio, side entrances, and outdoor spaces accessible and safe from heavy snow buildup.</p>
         </div>
         <div class="card">
           <div class="icon-box">🥾</div>
-          <h3>Walkways & Steps</h3>
-          <p>Front paths, stairs, and mailbox access shoveled down to the pavement to keep deliveries and guests safe.</p>
+          <h3 data-i18n="srv3Title">Walkways & Steps</h3>
+          <p data-i18n="srv3Desc">Front paths, stairs, and mailbox access shoveled down to the pavement to keep deliveries and guests safe.</p>
         </div>
       </div>
     </div>
@@ -590,38 +610,38 @@
   <section id="pricing" style="background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
       <div class="section-header">
-        <h2>Simple, Fair Pricing</h2>
-        <p>You only pay for the size of your property and how much snow actually fell.</p>
+        <h2 data-i18n="pricingTitle">Simple, Fair Pricing</h2>
+        <p data-i18n="pricingSubtitle">You only pay for the size of your property and how much snow actually fell.</p>
       </div>
 
       <div class="pricing-grid">
         <!-- Per Job -->
         <div class="pricing-card">
-          <h3>Pay Per Job</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;">Best if you only need help after heavy storms or occasional busy days.</p>
-          <div class="price-tag">$20+ <span>/ per job</span></div>
+          <h3 data-i18n="plan1Title">Pay Per Job</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;" data-i18n="plan1Desc">Best if you only need help after heavy storms or occasional busy days.</p>
+          <div class="price-tag" data-i18n="plan1Price">$20+ <span>/ per job</span></div>
           <ul class="pricing-list">
-            <li>Starts at $20 for small walkways or light snow</li>
-            <li>Price scales fairly with driveway/patio size</li>
-            <li>Adjusted for heavy or substantial snowfalls</li>
-            <li>No commitment—just message when you need a clear</li>
+            <li data-i18n="plan1B1">Starts at $20 for small walkways or light snow</li>
+            <li data-i18n="plan1B2">Price scales fairly with driveway/patio size</li>
+            <li data-i18n="plan1B3">Adjusted for heavy or substantial snowfalls</li>
+            <li data-i18n="plan1B4">No commitment—just message when you need a clear</li>
           </ul>
-          <a href="#contact" class="btn btn-outline" onclick="selectPlan('one-time')">Book a One-Time Job</a>
+          <a href="#contact" class="btn btn-outline" onclick="selectPlan('one-time')" data-i18n="plan1Btn">Book a One-Time Job</a>
         </div>
 
         <!-- Seasonal -->
         <div class="pricing-card featured">
-          <div class="discount-pill">15% Discount Applied</div>
-          <h3>Whole-Season Coverage</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;">Automatic clearing all winter long without paying a rigid flat fee for dry weeks.</p>
-          <div class="price-tag">15% Off <span>/ every shoveling</span></div>
+          <div class="discount-pill" data-i18n="plan2Badge">15% Discount Applied</div>
+          <h3 data-i18n="plan2Title">Whole-Season Coverage</h3>
+          <p style="color: var(--muted); font-size: 0.95rem;" data-i18n="plan2Desc">Automatic clearing all winter long without paying a rigid flat fee for dry weeks.</p>
+          <div class="price-tag" data-i18n="plan2Price">15% Off <span>/ every shoveling</span></div>
           <ul class="pricing-list">
-            <li>Cleared within <strong>1–2 days</strong> after every snowfall</li>
-            <li>Covers driveways, patios, and walkways</li>
-            <li>Flexible price per visit based on actual work done</li>
-            <li><strong>15% discount automatically applied</strong> on every visit</li>
+            <li data-i18n="plan2B1">Cleared within <strong>1–2 days</strong> after every snowfall</li>
+            <li data-i18n="plan2B2">Covers driveways, patios, and walkways</li>
+            <li data-i18n="plan2B3">Flexible price per visit based on actual work done</li>
+            <li data-i18n="plan2B4"><strong>15% discount automatically applied</strong> on every visit</li>
           </ul>
-          <a href="#contact" class="btn btn-primary" onclick="selectPlan('seasonal')">Get Seasonal Priority</a>
+          <a href="#contact" class="btn btn-primary" onclick="selectPlan('seasonal')" data-i18n="plan2Btn">Get Seasonal Priority</a>
         </div>
       </div>
     </div>
@@ -631,56 +651,56 @@
   <section id="estimator">
     <div class="container">
       <div class="section-header">
-        <h2>Quick Price Estimator</h2>
-        <p>Get a rough idea of what a shoveling costs based on your property and the snow.</p>
+        <h2 data-i18n="estTitle">Quick Price Estimator</h2>
+        <p data-i18n="estSubtitle">Get a rough idea of what a shoveling costs based on your property and the snow.</p>
       </div>
 
       <div class="estimator-box">
         <div class="estimator-grid">
           <div>
             <div class="form-group">
-              <label for="size">Property Size</label>
+              <label for="size" data-i18n="estSizeLabel">Property Size</label>
               <select id="size" class="form-control">
-                <option value="20">Small (Walkway or 1-car driveway)</option>
-                <option value="35">Medium (2-car driveway)</option>
-                <option value="55">Large (Wide / long driveway)</option>
+                <option value="20" data-i18n="estSizeSmall">Small (Walkway or 1-car driveway)</option>
+                <option value="35" data-i18n="estSizeMed">Medium (2-car driveway)</option>
+                <option value="55" data-i18n="estSizeLarge">Large (Wide / long driveway)</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="patio">Add Patio / Extra Steps?</label>
+              <label for="patio" data-i18n="estPatioLabel">Add Patio / Extra Steps?</label>
               <select id="patio" class="form-control">
-                <option value="0">No extra patio</option>
-                <option value="15">Yes, include patio & side steps</option>
+                <option value="0" data-i18n="estPatioNo">No extra patio</option>
+                <option value="15" data-i18n="estPatioYes">Yes, include patio & side steps</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="snow">Snowfall Amount</label>
+              <label for="snow" data-i18n="estSnowLabel">Snowfall Amount</label>
               <select id="snow" class="form-control">
-                <option value="1">Light (under 10 cm / 4 in)</option>
-                <option value="1.35">Moderate (10–20 cm / 4–8 in)</option>
-                <option value="1.8">Heavy / Substantial (20+ cm / packed snow)</option>
+                <option value="1" data-i18n="estSnowLight">Light (under 10 cm / 4 in)</option>
+                <option value="1.35" data-i18n="estSnowMod">Moderate (10–20 cm / 4–8 in)</option>
+                <option value="1.8" data-i18n="estSnowHeavy">Heavy / Substantial (20+ cm / packed snow)</option>
               </select>
             </div>
 
             <label class="toggle-wrap">
               <input type="checkbox" id="seasonalToggle" checked />
               <div>
-                <div style="font-weight: 600; font-size: 0.92rem;">Apply Whole-Season 15% Discount</div>
-                <div style="font-size: 0.8rem; color: var(--muted);">Cleared within 1–2 days of snowfall</div>
+                <div style="font-weight: 600; font-size: 0.92rem;" data-i18n="estToggleTitle">Apply Whole-Season 15% Discount</div>
+                <div style="font-size: 0.8rem; color: var(--muted);" data-i18n="estToggleSub">Cleared within 1–2 days of snowfall</div>
               </div>
             </label>
           </div>
 
           <div class="estimate-result">
-            <div class="label">Estimated Cost</div>
+            <div class="label" data-i18n="estResultLabel">Estimated Cost</div>
             <div class="estimate-price" id="priceOutput">$17 – $22</div>
-            <div class="savings-note" id="savingsBadge">Includes 15% Seasonal Discount!</div>
-            <p class="estimate-disclaimer">
+            <div class="savings-note" id="savingsBadge" data-i18n="estSavingsBadge">Includes 15% Seasonal Discount!</div>
+            <p class="estimate-disclaimer" data-i18n="estDisclaimer">
               Final price is always confirmed fairly based on the exact snow weight, drifts, and work needed.
             </p>
-            <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 18px;" onclick="applyEstimatorToForm()">Request This Quote</a>
+            <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 18px;" onclick="applyEstimatorToForm()" data-i18n="estCta">Request This Quote</a>
           </div>
         </div>
       </div>
@@ -691,54 +711,54 @@
   <section id="contact" style="background: #fff; border-top: 1px solid var(--border);">
     <div class="container">
       <div class="section-header">
-        <h2>Request a Shoveling</h2>
-        <p>Call, text, email, or fill out the quick form below to schedule a clear.</p>
+        <h2 data-i18n="contactTitle">Request a Shoveling</h2>
+        <p data-i18n="contactSubtitle">Call, text, email, or fill out the quick form below to schedule a clear.</p>
       </div>
 
       <div class="contact-wrap">
         <div class="direct-contact-bar">
           <a href="tel:+14388133482" class="direct-link">📞 +1 (438) 813-3482</a>
-          <a href="sms:+14388133482" class="direct-link">💬 Text Me</a>
+          <a href="sms:+14388133482" class="direct-link" data-i18n="directText">💬 Text Me</a>
           <a href="mailto:edouardscorteanu@gmail.com" class="direct-link">✉️ edouardscorteanu@gmail.com</a>
         </div>
 
         <form id="bookingForm">
           <div class="form-row">
             <div class="form-group">
-              <label for="name">Your Name</label>
-              <input type="text" id="name" class="form-control" placeholder="Alex Martin" required />
+              <label for="name" data-i18n="formNameLabel">Your Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Alex Martin" data-i18n-placeholder="formNamePh" required />
             </div>
             <div class="form-group">
-              <label for="phone">Your Phone or Email</label>
+              <label for="phone" data-i18n="formPhoneLabel">Your Phone or Email</label>
               <input type="text" id="phone" class="form-control" placeholder="(438) 555-0123" required />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="address">Street Address / Neighborhood</label>
-            <input type="text" id="address" class="form-control" placeholder="123 Maple Street" required />
+            <label for="address" data-i18n="formAddressLabel">Street Address / Neighborhood</label>
+            <input type="text" id="address" class="form-control" placeholder="123 Maple Street" data-i18n-placeholder="formAddressPh" required />
           </div>
 
           <div class="form-group">
-            <label for="planType">Service Type</label>
+            <label for="planType" data-i18n="formPlanLabel">Service Type</label>
             <select id="planType" class="form-control">
-              <option value="seasonal">Whole-Season Plan (15% off every shoveling, 1–2 day turnaround)</option>
-              <option value="one-time">One-Time Shoveling (Pay per job, starting at $20)</option>
+              <option value="seasonal" data-i18n="formPlanSeasonal">Whole-Season Plan (15% off every shoveling, 1–2 day turnaround)</option>
+              <option value="one-time" data-i18n="formPlanOneTime">One-Time Shoveling (Pay per job, starting at $20)</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label for="notes">Details (Driveway size, patio, gate code, etc.)</label>
-            <textarea id="notes" rows="3" class="form-control" placeholder="Double driveway + back patio..."></textarea>
+            <label for="notes" data-i18n="formNotesLabel">Details (Driveway size, patio, gate code, etc.)</label>
+            <textarea id="notes" rows="3" class="form-control" placeholder="Double driveway + back patio..." data-i18n-placeholder="formNotesPh"></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Prepare Request</button>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;" data-i18n="formSubmit">Prepare Request</button>
 
           <div id="successMsg" class="success-message">
-            <div>✅ Your request is ready! Tap below to send it straight to me:</div>
+            <div data-i18n="msgReady">✅ Your request is ready! Tap below to send it straight to me:</div>
             <div class="send-options">
-              <a id="smsSendBtn" href="#" class="btn btn-primary">💬 Send via Text Message</a>
-              <a id="emailSendBtn" href="#" class="btn btn-outline">✉️ Send via Email</a>
+              <a id="smsSendBtn" href="#" class="btn btn-primary" data-i18n="msgSmsBtn">💬 Send via Text Message</a>
+              <a id="emailSendBtn" href="#" class="btn btn-outline" data-i18n="msgEmailBtn">✉️ Send via Email</a>
             </div>
           </div>
         </form>
@@ -758,17 +778,228 @@
   </footer>
 
   <script>
-    // Set current year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const translations = {
+      en: {
+        pageTitle: "Snow Be Gone | Reliable Driveway & Patio Clearing",
+        navServices: "Services",
+        navPricing: "Pricing",
+        navEstimate: "Estimate",
+        navBook: "Book Now",
+        heroBadge: "Serving Your Local Neighborhood",
+        heroTitle: "Fast, Honest Snow Shoveling—Without the Backache.",
+        heroSubtitle: "From quick $20 walkway clears to full-season coverage within 1–2 days of every snowfall. Fair prices adjusted to the actual work needed.",
+        heroCtaPrimary: "Request a Shoveling",
+        heroCtaCall: "📞 Call (438) 813-3482",
+        stat1: "<strong>$20+</strong> Starting Per Job",
+        stat2: "<strong>1–2 Days</strong> Seasonal Turnaround",
+        stat3: "<strong>15% Off</strong> Every Seasonal Visit",
+        servicesTitle: "What We Clear",
+        servicesSubtitle: "Hand-shoveled with care so your surfaces, borders, and steps stay clean and undamaged.",
+        srv1Title: "Driveways",
+        srv1Desc: "Single, double, or extended driveways cleared out cleanly so you can get in and out without getting stuck.",
+        srv2Title: "Patios & Decks",
+        srv2Desc: "Keep your back patio, side entrances, and outdoor spaces accessible and safe from heavy snow buildup.",
+        srv3Title: "Walkways & Steps",
+        srv3Desc: "Front paths, stairs, and mailbox access shoveled down to the pavement to keep deliveries and guests safe.",
+        pricingTitle: "Simple, Fair Pricing",
+        pricingSubtitle: "You only pay for the size of your property and how much snow actually fell.",
+        plan1Title: "Pay Per Job",
+        plan1Desc: "Best if you only need help after heavy storms or occasional busy days.",
+        plan1Price: "$20+ <span>/ per job</span>",
+        plan1B1: "Starts at $20 for small walkways or light snow",
+        plan1B2: "Price scales fairly with driveway/patio size",
+        plan1B3: "Adjusted for heavy or substantial snowfalls",
+        plan1B4: "No commitment—just message when you need a clear",
+        plan1Btn: "Book a One-Time Job",
+        plan2Badge: "15% Discount Applied",
+        plan2Title: "Whole-Season Coverage",
+        plan2Desc: "Automatic clearing all winter long without paying a rigid flat fee for dry weeks.",
+        plan2Price: "15% Off <span>/ every shoveling</span>",
+        plan2B1: "Cleared within <strong>1–2 days</strong> after every snowfall",
+        plan2B2: "Covers driveways, patios, and walkways",
+        plan2B3: "Flexible price per visit based on actual work done",
+        plan2B4: "<strong>15% discount automatically applied</strong> on every visit",
+        plan2Btn: "Get Seasonal Priority",
+        estTitle: "Quick Price Estimator",
+        estSubtitle: "Get a rough idea of what a shoveling costs based on your property and the snow.",
+        estSizeLabel: "Property Size",
+        estSizeSmall: "Small (Walkway or 1-car driveway)",
+        estSizeMed: "Medium (2-car driveway)",
+        estSizeLarge: "Large (Wide / long driveway)",
+        estPatioLabel: "Add Patio / Extra Steps?",
+        estPatioNo: "No extra patio",
+        estPatioYes: "Yes, include patio & side steps",
+        estSnowLabel: "Snowfall Amount",
+        estSnowLight: "Light (under 10 cm / 4 in)",
+        estSnowMod: "Moderate (10–20 cm / 4–8 in)",
+        estSnowHeavy: "Heavy / Substantial (20+ cm / packed snow)",
+        estToggleTitle: "Apply Whole-Season 15% Discount",
+        estToggleSub: "Cleared within 1–2 days of snowfall",
+        estResultLabel: "Estimated Cost",
+        estSavingsBadge: "Includes 15% Seasonal Discount!",
+        estDisclaimer: "Final price is always confirmed fairly based on the exact snow weight, drifts, and work needed.",
+        estCta: "Request This Quote",
+        contactTitle: "Request a Shoveling",
+        contactSubtitle: "Call, text, email, or fill out the quick form below to schedule a clear.",
+        directText: "💬 Text Me",
+        formNameLabel: "Your Name",
+        formNamePh: "Alex Martin",
+        formPhoneLabel: "Your Phone or Email",
+        formAddressLabel: "Street Address / Neighborhood",
+        formAddressPh: "123 Maple Street",
+        formPlanLabel: "Service Type",
+        formPlanSeasonal: "Whole-Season Plan (15% off every shoveling, 1–2 day turnaround)",
+        formPlanOneTime: "One-Time Shoveling (Pay per job, starting at $20)",
+        formNotesLabel: "Details (Driveway size, patio, gate code, etc.)",
+        formNotesPh: "Double driveway + back patio...",
+        formSubmit: "Prepare Request",
+        msgReady: "✅ Your request is ready! Tap below to send it straight to me:",
+        msgSmsBtn: "💬 Send via Text Message",
+        msgEmailBtn: "✉️ Send via Email",
+        notePrefix: "Property",
+        notePatio: "Patio",
+        noteSnow: "Snowfall",
+        noteEst: "Estimated range",
+        msgIntro: "Hi! I'd like to request snow shoveling.",
+        msgName: "Name",
+        msgContact: "Contact",
+        msgAddress: "Address",
+        msgPlan: "Plan",
+        msgDetails: "Details",
+        msgSubjectPrefix: "Snow Shoveling Request"
+      },
+      fr: {
+        pageTitle: "Snow Be Gone | Déneigement Rapide d'Entrées et Patios",
+        navServices: "Services",
+        navPricing: "Tarifs",
+        navEstimate: "Estimation",
+        navBook: "Réserver",
+        heroBadge: "Au service de votre quartier",
+        heroTitle: "Déneigement Rapide et Honnête — Sans Mal de Dos.",
+        heroSubtitle: "Du simple passage à 20 $ jusqu'à la couverture saisonnière en 1 à 2 jours après chaque chute de neige. Des tarifs justes selon le travail réel.",
+        heroCtaPrimary: "Demander un déneigement",
+        heroCtaCall: "📞 Appeler (438) 813-3482",
+        stat1: "<strong>20 $+</strong> À partir de par visite",
+        stat2: "<strong>1–2 jours</strong> Délai saisonnier",
+        stat3: "<strong>15 % de rabais</strong> À chaque visite saisonnière",
+        servicesTitle: "Ce qu'on déneige",
+        servicesSubtitle: "Déneigé à la pelle avec soin pour protéger vos surfaces, bordures et marches.",
+        srv1Title: "Entrées de garage",
+        srv1Desc: "Entrées simples, doubles ou longues dégagées proprement pour entrer et sortir sans rester pris.",
+        srv2Title: "Patios et balcons",
+        srv2Desc: "Gardez votre patio arrière, accès latéraux et espaces extérieurs sécuritaires malgré l'accumulation.",
+        srv3Title: "Allées et marches",
+        srv3Desc: "Chemins avant, escaliers et accès boîte aux lettres dégagés jusqu'au sol pour vos visiteurs et livraisons.",
+        pricingTitle: "Tarifs Simples et Justes",
+        pricingSubtitle: "Vous payez uniquement selon la taille de votre terrain et la neige réellement tombée.",
+        plan1Title: "À la visite",
+        plan1Desc: "Idéal si vous avez besoin d'aide lors de grosses bordées ou de journées chargées.",
+        plan1Price: "20 $+ <span>/ par visite</span>",
+        plan1B1: "À partir de 20 $ pour petite allée ou neige légère",
+        plan1B2: "Tarif ajusté équitablement selon la taille de l'entrée/patio",
+        plan1B3: "Ajusté selon les accumulations importantes ou lourdes",
+        plan1B4: "Sans engagement — écrivez-moi quand vous en avez besoin",
+        plan1Btn: "Réserver une visite",
+        plan2Badge: "Rabais de 15 % inclus",
+        plan2Title: "Couverture Saisonnière",
+        plan2Desc: "Déneigement automatique tout l'hiver sans payer un forfait rigide durant les semaines sèches.",
+        plan2Price: "15 % de rabais <span>/ à chaque passage</span>",
+        plan2B1: "Déneigé en <strong>1 à 2 jours</strong> après chaque chute de neige",
+        plan2B2: "Inclut entrées, patios et allées",
+        plan2B3: "Prix flexible par visite selon le travail effectué",
+        plan2B4: "<strong>Rabais de 15 % appliqué automatiquement</strong> à chaque visite",
+        plan2Btn: "Priorité saisonnière",
+        estTitle: "Estimateur Rapide",
+        estSubtitle: "Obtenez un aperçu du coût selon votre propriété et la quantité de neige.",
+        estSizeLabel: "Taille de la propriété",
+        estSizeSmall: "Petite (Allée ou entrée 1 voiture)",
+        estSizeMed: "Moyenne (Entrée 2 voitures)",
+        estSizeLarge: "Grande (Entrée large ou longue)",
+        estPatioLabel: "Ajouter un patio ou des marches ?",
+        estPatioNo: "Pas de patio supplémentaire",
+        estPatioYes: "Oui, inclure patio et marches latérales",
+        estSnowLabel: "Quantité de neige",
+        estSnowLight: "Légère (moins de 10 cm / 4 po)",
+        estSnowMod: "Modérée (10–20 cm / 4–8 po)",
+        estSnowHeavy: "Abondante / lourde (20+ cm / neige tassée)",
+        estToggleTitle: "Appliquer le rabais saisonnier de 15 %",
+        estToggleSub: "Déneigé en 1 à 2 jours après la neige",
+        estResultLabel: "Coût estimé",
+        estSavingsBadge: "Rabais saisonnier de 15 % inclus !",
+        estDisclaimer: "Le prix final est toujours confirmé équitablement selon le poids de la neige, les bancs de neige et le travail requis.",
+        estCta: "Demander cette soumission",
+        contactTitle: "Demander un déneigement",
+        contactSubtitle: "Appelez, textez, envoyez un courriel ou remplissez le formulaire ci-dessous.",
+        directText: "💬 Texto",
+        formNameLabel: "Votre nom",
+        formNamePh: "Alex Martin",
+        formPhoneLabel: "Votre téléphone ou courriel",
+        formAddressLabel: "Adresse / Quartier",
+        formAddressPh: "123 rue des Érables",
+        formPlanLabel: "Type de service",
+        formPlanSeasonal: "Forfait saisonnier (15 % de rabais à chaque visite, délai 1–2 jours)",
+        formPlanOneTime: "Visite ponctuelle (À la visite, à partir de 20 $)",
+        formNotesLabel: "Détails (Taille de l'entrée, patio, code d'accès, etc.)",
+        formNotesPh: "Entrée double + patio arrière...",
+        formSubmit: "Préparer la demande",
+        msgReady: "✅ Votre demande est prête ! Appuyez ci-dessous pour l'envoyer :",
+        msgSmsBtn: "💬 Envoyer par texto",
+        msgEmailBtn: "✉️ Envoyer par courriel",
+        notePrefix: "Propriété",
+        notePatio: "Patio",
+        noteSnow: "Neige",
+        noteEst: "Fourchette estimée",
+        msgIntro: "Bonjour ! J'aimerais demander un déneigement.",
+        msgName: "Nom",
+        msgContact: "Contact",
+        msgAddress: "Adresse",
+        msgPlan: "Forfait",
+        msgDetails: "Détails",
+        msgSubjectPrefix: "Demande de déneigement"
+      }
+    };
 
-    // Estimator Logic
+    let currentLang = localStorage.getItem('siteLang') === 'fr' ? 'fr' : 'en';
+
     const sizeEl = document.getElementById('size');
     const patioEl = document.getElementById('patio');
     const snowEl = document.getElementById('snow');
     const seasonalEl = document.getElementById('seasonalToggle');
     const priceOutput = document.getElementById('priceOutput');
     const savingsBadge = document.getElementById('savingsBadge');
+    const langToggleBtn = document.getElementById('langToggle');
 
+    function applyLanguage(lang) {
+      currentLang = lang === 'fr' ? 'fr' : 'en';
+      localStorage.setItem('siteLang', currentLang);
+      document.documentElement.lang = currentLang;
+      langToggleBtn.textContent = currentLang === 'en' ? 'FR' : 'EN';
+
+      const dict = translations[currentLang];
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
+        }
+      });
+    }
+
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'en' ? 'fr' : 'en');
+    }
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Estimator Logic
     function updateEstimate() {
       const base = Number(sizeEl.value) + Number(patioEl.value);
       const multiplier = Number(snowEl.value);
@@ -803,6 +1034,7 @@
 
     // Carry estimator choices into the contact form
     function applyEstimatorToForm() {
+      const dict = translations[currentLang];
       const sizeText = sizeEl.options[sizeEl.selectedIndex].text;
       const patioText = patioEl.options[patioEl.selectedIndex].text;
       const snowText = snowEl.options[snowEl.selectedIndex].text;
@@ -810,12 +1042,13 @@
 
       document.getElementById('planType').value = seasonalEl.checked ? 'seasonal' : 'one-time';
       document.getElementById('notes').value =
-        `Property: ${sizeText} | Patio: ${patioText} | Snowfall: ${snowText} | Estimated range: ${estPrice}`;
+        `${dict.notePrefix}: ${sizeText} | ${dict.notePatio}: ${patioText} | ${dict.noteSnow}: ${snowText} | ${dict.noteEst}: ${estPrice}`;
     }
 
     // Build instant SMS & Email links on form submit
     document.getElementById('bookingForm').addEventListener('submit', function(e) {
       e.preventDefault();
+      const dict = translations[currentLang];
 
       const name = document.getElementById('name').value.trim();
       const contact = document.getElementById('phone').value.trim();
@@ -825,20 +1058,23 @@
       const notes = document.getElementById('notes').value.trim();
 
       const message =
-        `Hi! I'd like to request snow shoveling.\n\n` +
-        `Name: ${name}\n` +
-        `Contact: ${contact}\n` +
-        `Address: ${address}\n` +
-        `Plan: ${planText}\n` +
-        (notes ? `Details: ${notes}` : '');
+        `${dict.msgIntro}\n\n` +
+        `${dict.msgName}: ${name}\n` +
+        `${dict.msgContact}: ${contact}\n` +
+        `${dict.msgAddress}: ${address}\n` +
+        `${dict.msgPlan}: ${planText}\n` +
+        (notes ? `${dict.msgDetails}: ${notes}` : '');
 
       const encodedMsg = encodeURIComponent(message);
-      const encodedSubject = encodeURIComponent(`Snow Shoveling Request - ${address}`);
+      const encodedSubject = encodeURIComponent(`${dict.msgSubjectPrefix} - ${address}`);
 
       document.getElementById('smsSendBtn').href = `sms:+14388133482?&body=${encodedMsg}`;
       document.getElementById('emailSendBtn').href = `mailto:edouardscorteanu@gmail.com?subject=${encodedSubject}&body=${encodedMsg}`;
       document.getElementById('successMsg').style.display = 'block';
     });
+
+    // Apply saved language on load
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
